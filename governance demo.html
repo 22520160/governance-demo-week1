@@ -1,0 +1,1246 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Governance Demo MVP — EMLP Add-in (VSF Style)</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --brand: #d91c36;
+      --brand-dark: #a61126;
+      --brand-soft: #fff1f3;
+      --brand-border: #fecdd3;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --warn-bg: #fef3c7;
+      --warn-text: #b45309;
+      --ok-bg: #dcfce7;
+      --ok-text: #15803d;
+      --info-bg: #eff6ff;
+      --info-text: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      font-size: 14px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 248px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      flex-shrink: 0;
+    }
+    .brand {
+      padding: 0 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 10px; background: var(--brand); display: grid; place-items: center; box-shadow: 0 2px 6px rgba(166,17,38,.18); }
+    .brand-logo svg { width: 32px; height: 32px; display: block; }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: 0.04em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 4px;
+      transition: all 0.15s;
+    }
+    .nav-item:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-item.active {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      border: 1px solid var(--brand-border);
+    }
+    .nav-count {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .topbar-left h1 { font-size: 15px; font-weight: 800; }
+    .clock-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+    .role-picker { display:flex; align-items:center; gap:4px; font-size:11px; font-weight:700; color:var(--muted); }
+    .role-picker select { font-weight:600; padding:5px 7px; font-size:11px; }
+    .topbar .btn { padding:5px 8px; font-size:11px; }
+    .clock-controls { display:flex; align-items:center; gap:5px; }
+    .off-hours-badge { display:none; background:#ffedd5; color:#9a3412; border:1px solid #fdba74; padding:3px 7px; border-radius:999px; font-size:10px; font-weight:800; }
+    .off-hours-badge.visible { display:inline-flex; }
+    .connection-badge { display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:4px 8px; font-size:10px; font-weight:800; border:1px solid transparent; white-space:nowrap; }
+    .connection-badge.live { background:#dcfce7; color:#166534; border-color:#86efac; }
+    .connection-badge.offline { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+    .topbar-right .toggle-wrap { gap:4px; font-size:10px; }
+    .topbar-right code { font-size:10px; }
+    .role-readonly { display:none; }
+    body.non-admin .admin-only { display:none !important; }
+    body.non-admin .role-readonly { display:inline-flex; }
+    .toggle-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #cbd5e1; border-radius: 999px; transition: 0.2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    input:checked + .slider { background: var(--brand); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    .content { padding: 24px; max-width: 1200px; width: 100%; }
+    .disabled-banner {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fcd34d;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Cards & Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 28px; font-weight: 800; margin-top: 6px; color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 700; }
+
+    /* Filters & Buttons */
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    input[type="text"], select, textarea {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+    }
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-brand:hover { background: var(--brand-dark); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-ok { background: var(--ok-bg); color: var(--ok-text); border-color: #bbf7d0; }
+    .btn-warn { background: var(--warn-bg); color: var(--warn-text); border-color: #fde68a; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); border-color: #fecaca; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; font-size: 12.5px; }
+    tr.tampered { background: #fef2f2; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .b-high { background: var(--danger-bg); color: var(--danger-text); }
+    .b-med { background: var(--warn-bg); color: var(--warn-text); }
+    .b-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .b-info { background: var(--info-bg); color: var(--info-text); }
+    .b-gray { background: #f3f4f6; color: #374151; }
+    .phase-later { color: #6b7280; }
+    .phase-note { color: #6b7280; font-size: 11px; font-weight: 600; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #f3f4f6;
+      color: var(--brand-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .status-banner {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .status-banner.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #bbf7d0; }
+    .status-banner.err { display: block; background: var(--danger-bg); color: var(--danger-text); border: 1px solid #fecaca; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .info-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+    .info-box strong { display: block; margin-bottom: 2px; color: var(--text); }
+    pre.yaml-box {
+      background: #111827;
+      color: #f9fafb;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-lockup">
+        <div class="brand-logo" role="img" aria-label="VinSmart logo">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M7 13h23l14 17-10 8H23c-3 0-6-1-8-4L7 13Zm39 2h12L47 29c-2 2-4 3-7 3h-8l8-9 6-8ZM31 40l9-7h16L42 50c-2 2-4 3-7 3H24l7-9-6 1 6-5Z"/><path fill="#fff" d="m28 34 7 1-4 5-3-6Z"/></svg>
+        </div>
+        <div><div class="brand-title">VINSMART FUTURE</div>
+        <div class="brand-sub">Governance Add-in · MVP Demo</div></div>
+      </div>
+    </div>
+    <button class="nav-item active" onclick="switchTab('monitor', this)">
+      <span>Monitor &amp; Alert</span>
+      <span class="nav-count" id="navOpenCount">3</span>
+    </button>
+    <button class="nav-item admin-only" onclick="switchTab('approval', this)">
+      <span>Approval Center</span>
+      <span class="nav-count" id="navApprovalCount">1</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('audit', this)">
+      <span>Audit Log</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('rules', this)">
+      <span>Rules (YAML/CEL)</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('reports', this)">
+      <span>Audit Reports</span>
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>EMLP Governance Console</h1>
+        <span class="clock-pill" id="simClock">T4 23/12/2026 10:00</span>
+        <span class="off-hours-badge" id="offHoursBadge">Ngoài giờ</span>
+        <button class="btn btn-outline" onclick="advanceHour()">+1 giờ</button>
+        <select id="timePreset" aria-label="Chọn khung giờ" onchange="setTimePreset(this.value)">
+          <option value="business">09:00 (Giờ hành chính)</option>
+          <option value="offhours">22:00 (Ngoài giờ)</option>
+          <option value="weekend">CN 10:00 (Cuối tuần)</option>
+        </select>
+      </div>
+      <div class="topbar-right">
+        <label class="role-picker">
+          <select id="activeRole" onchange="changeRole(this.value)">
+            <option value="ds01">ds01</option>
+            <option value="mle02">mle02</option>
+            <option value="sec_admin" selected>sec_admin</option>
+          </select>
+        </label>
+        <label class="toggle-wrap admin-only">
+          <span><code>governance.enabled</code></span>
+          <label class="switch">
+            <input type="checkbox" id="featureFlag" checked onchange="toggleFeatureFlag()" />
+            <span class="slider"></span>
+          </label>
+        </label>
+        <button class="btn btn-outline" onclick="resetDemo()">Reset demo</button>
+        <span class="connection-badge offline" id="connectionBadge">Offline / Mock</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div id="disabledBanner" class="disabled-banner">
+        Feature flag <code>governance.enabled = false</code>: Add-in đang tạm tắt. Core EMLP vẫn hoạt động bình thường, event được giữ chờ tại bảng <strong>outbox</strong>.
+      </div>
+
+      <!-- TAB 1: MONITOR & ALERT -->
+      <section id="tab-monitor" class="tab-pane active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Vi phạm hôm nay</div>
+            <div class="kpi-value" id="kpiTotal">3</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Mức cao chưa xử lý</div>
+            <div class="kpi-value" id="kpiHigh">2</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Quyền đang tạm khóa (TTL 4h)</div>
+            <div class="kpi-value" id="kpiLocked">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Danh sách vi phạm phát hiện</div>
+            <button class="btn btn-brand role-readonly" onclick="tryReadPII()">Đọc PII</button>
+          </div>
+          <div class="filters">
+            <select id="filterSev" onchange="renderViolations()">
+              <option value="all">Mức độ: Tất cả</option>
+              <option value="Cao">Cao</option>
+              <option value="Trung bình">Trung bình</option>
+            </select>
+            <select id="filterRule" onchange="renderViolations()">
+              <option value="all">Rule: Tất cả</option>
+              <option value="R-PII-OFFHOURS">R-PII-OFFHOURS</option>
+              <option value="R-PII-QUOTA">R-PII-QUOTA</option>
+              <option value="R-PII-CRITICAL">R-PII-CRITICAL</option>
+              <option value="R-AI-EXPORT-OFFHOURS">R-AI-EXPORT-OFFHOURS</option>
+            </select>
+            <input type="text" id="filterUser" placeholder="Tìm user (vd: mle02, ds01)..." oninput="renderViolations()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã</th>
+                  <th>Rule</th>
+                  <th>Actor (V-ID)</th>
+                  <th>Mức độ</th>
+                  <th>Trạng thái</th>
+                  <th>Action đã chạy</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="violationsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: APPROVAL CENTER -->
+      <section id="tab-approval" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Hàng đợi duyệt hành động rủi ro cao (Admin duyệt chéo)</div>
+          </div>
+          <div id="approvalList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUDIT LOG -->
+      <section id="tab-audit" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Tra cứu Audit Log bất biến (<code>audit_bronze</code>)</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-brand" onclick="verifyChain()">Kiểm tra hash chain (verify_chain)</button>
+              <button class="btn btn-warn" onclick="simulateTamper()">Mô phỏng sửa lậu 1 dòng log</button>
+            </div>
+          </div>
+          <div id="chainBanner" class="status-banner"></div>
+          <div class="filters">
+            <input type="text" id="logActorFilter" placeholder="Lọc theo Actor..." oninput="renderLogs()" />
+            <select id="logActionFilter" onchange="renderLogs()">
+              <option value="all">Action: Tất cả</option>
+              <option value="pii.view">pii.view</option>
+              <option value="feature.update">feature.update</option>
+              <option value="model.approve">model.approve</option>
+              <option value="iam.role.grant">iam.role.grant</option>
+              <option value="iam.suspend_sensitive">iam.suspend_sensitive</option>
+              <option value="data.export">data.export</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Thời gian (UTC)</th>
+                  <th>Actor</th>
+                  <th>Action</th>
+                  <th>Resource</th>
+                  <th>Kết quả</th>
+                  <th>prev_hash</th>
+                  <th>hash (SHA-256)</th>
+                </tr>
+              </thead>
+              <tbody id="logsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: RULES -->
+      <section id="tab-rules" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Starter pack 8 Rule giám sát (YAML/CEL)</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã Rule</th>
+                  <th>Tên rule</th>
+                  <th>Mức độ</th>
+                  <th>Chế độ</th>
+                  <th>Bật/Tắt</th>
+                  <th>Cấu hình</th>
+                </tr>
+              </thead>
+              <tbody id="rulesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AUDIT REPORTS -->
+      <section id="tab-reports" class="tab-pane">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Báo cáo kiểm toán định kỳ (Tuần / Tháng)</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-brand" onclick="createReportSnapshot()">Tạo báo cáo nhanh (Snapshot)</button>
+              <button class="btn btn-outline" onclick="downloadReport('csv')">Xuất CSV</button>
+              <button class="btn btn-outline" onclick="downloadReport('xlsx')">Xuất XLSX</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kỳ báo cáo</th>
+                  <th>Thao tác nhạy cảm</th>
+                  <th>Vi phạm / MTTR</th>
+                  <th>Khoảng hash</th>
+                  <th>verify_chain</th>
+                  <th>Chữ ký KMS</th>
+                </tr>
+              </thead>
+              <tbody id="reportsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Chi tiết</div>
+        <button class="btn btn-outline" onclick="closeModal()">Đóng</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "http://localhost:8000";
+    let apiLive = false;
+
+    async function apiRequest(path, options = {}) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9000);
+      try {
+        const response = await fetch(`${API_BASE}${path}`, { ...options, signal: controller.signal, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
+        if (!response.ok) throw new Error(`API ${response.status}`);
+        return response;
+      } finally { clearTimeout(timer); }
+    }
+
+    function setConnectionBadge(live) {
+      const badge = document.getElementById('connectionBadge');
+      if (!badge) return;
+      badge.textContent = live ? 'Databricks Live' : 'Offline / Mock';
+      badge.className = `connection-badge ${live ? 'live' : 'offline'}`;
+    }
+
+    async function initializeApi() {
+      try {
+        const response = await apiRequest('/api/health');
+        const health = await response.json();
+        apiLive = health.databricks_connected === true;
+        setConnectionBadge(apiLive);
+        if (apiLive) await refreshFromApi();
+      } catch (_) {
+        apiLive = false;
+        setConnectionBadge(false);
+      }
+    }
+
+    async function refreshFromApi() {
+      if (!apiLive) return;
+      try {
+        const [violationsRes, rulesRes, logsRes] = await Promise.all([
+          apiRequest('/api/violations'), apiRequest('/api/rules'), apiRequest('/api/audit-logs')
+        ]);
+        const violationsData = await violationsRes.json();
+        const rulesData = await rulesRes.json();
+        const logsData = await logsRes.json();
+        if ([violationsData, rulesData, logsData].some(data => data.source !== 'databricks')) {
+          apiLive = false;
+          setConnectionBadge(false);
+          state = getInitialState();
+          renderAll();
+          return;
+        }
+        state.violations = (violationsData.items || []).map(v => ({ ...v, actor: v.actor || v.actor_id, rule: v.rule || v.rule_id, ruleName: v.ruleName || v.rule_name, actionTaken: v.actionTaken || v.action_taken || '', timeline: v.timeline || [] }));
+        state.rules = (rulesData.items || []).map(r => {
+          let config = r.condition_json || '';
+          if (typeof config === 'string') { try { config = JSON.parse(config); } catch (_) {} }
+          let actions = r.actions || [];
+          if (typeof actions === 'string') { try { actions = JSON.parse(actions); } catch (_) {} }
+          return { id: r.rule_id || r.id, name: r.name, severity: ['high','cao','critical'].includes(String(r.severity).toLowerCase()) ? 'Cao' : 'Trung bình', mode: String(r.mode).toLowerCase() === 'active' ? 'Active' : 'Shadow', enabled: Boolean(r.enabled), yaml: `id: ${r.rule_id || r.id}\nmode: ${r.mode}\nseverity: ${r.severity}\ncondition: ${JSON.stringify(config)}\nactions: ${JSON.stringify(actions)}` };
+        });
+        state.logs = (logsData.items || []).map((l, index) => ({ seq: index + 1, ts: String(l.ts || ''), actor: l.actor_id, action: l.action, resource: l.resource_id, result: l.result, prev_hash: l.prev_hash || '', hash: l.hash || '', id: l.id }));
+        state.tamperedIdx = -1;
+        renderAll();
+      } catch (_) {
+        apiLive = false;
+        setConnectionBadge(false);
+      }
+    }
+
+    async function apiAction(path, body) {
+      const response = await apiRequest(path, { method: 'POST', body: JSON.stringify(body) });
+      return response.json();
+    }
+
+    async function apiReadPII(actor, eventTime) {
+      try {
+          const result = await apiAction('/api/demo/pii-view', { actor_id: actor, event_ts: eventTime.toISOString(), row_count: 120, resource_id: 'tbl_khach_hang', offhours: isOffHours(eventTime) });
+        await refreshFromApi();
+        const msg = result.denied ? `${actor}: pii.view bị từ chối (denied) do quyền đang khóa TTL 4h.` : `${actor}: pii.view thành công lúc ${eventTime.toLocaleString('vi-VN')}.${result.violation ? `<br><strong>${result.violation.violation_id} · R-PII-OFFHOURS — cảnh báo #gov-alerts</strong>` : ''}`;
+        document.getElementById('modalTitle').textContent = 'Kết quả thao tác Đọc PII';
+        document.getElementById('modalBody').innerHTML = `<div class="info-box">${msg}<br><strong>Đã ghi vào ${result.source === 'databricks' ? 'Databricks Audit Log' : 'mock Audit Log'}.</strong></div>`;
+        document.getElementById('modalBackdrop').classList.add('open');
+      } catch (_) {
+        apiLive = false; setConnectionBadge(false); tryReadPIILocal(actor, eventTime);
+      }
+    }
+
+    // Deterministic hash helper (pure JS, offline)
+    function simpleHash(str) {
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function buildChainedLogs(rawLogs) {
+      let prev = '0000000000000000';
+      return rawLogs.map((item, idx) => {
+        const payload = `${item.ts}|${item.actor}|${item.action}|${item.resource}|${item.result}`;
+        const hash = simpleHash(`${prev}|${payload}`);
+        const row = { seq: idx + 1, ...item, prev_hash: prev, hash };
+        prev = hash;
+        return row;
+      });
+    }
+
+    let state = {};
+
+    function getInitialState() {
+      const violations = [
+        {
+          id: 'V-1005',
+          rule: 'R-PII-CRITICAL',
+          ruleName: 'PII nghiêm trọng',
+          actor: 'ds01',
+          vid: 'vid-3101',
+          email: 'ds01@company.com',
+          severity: 'Cao',
+          status: 'Chờ duyệt khóa',
+          locked: false,
+          needsApproval: true,
+          actionTaken: 'Cảnh báo khẩn, tạo ticket GOV-205, chờ duyệt khóa TTL 4h',
+          ts: '2026-12-22T15:05:00Z',
+          timeline: ['22:04:10 · ds01 (vid-3101) truy cập tbl_khach_hang', '22:05:00 · pii.view khối lượng lớn ngoài giờ', '22:05:03 · Rule Engine ghi V-1005, ticket GOV-205 & đề xuất khóa TTL 4h']
+        },
+        {
+          id: 'V-1004',
+          rule: 'R-PII-QUOTA',
+          ruleName: 'PII quá ngưỡng',
+          actor: 'ds01',
+          vid: 'vid-3101',
+          email: 'ds01@company.com',
+          severity: 'Trung bình',
+          status: 'Chờ xử lý',
+          locked: false,
+          actionTaken: 'Cảnh báo #gov-alerts, tạo ticket GOV-204',
+          ts: '2026-12-22T15:02:00Z',
+          timeline: ['22:01:10 · ds01 (vid-3101) truy cập tbl_khach_hang', '22:02:00 · pii.view vượt baseline 500 dòng/giờ', '22:02:03 · Rule Engine ghi V-1004 & ticket GOV-204']
+        },
+        {
+          id: 'V-1003',
+          rule: 'R-PII-OFFHOURS',
+          ruleName: 'PII ngoài giờ',
+          actor: 'ds01',
+          vid: 'vid-3101',
+          email: 'ds01@company.com',
+          severity: 'Trung bình',
+          status: 'Chờ xử lý',
+          locked: false,
+          actionTaken: 'Cảnh báo Slack #gov-alerts (truy xuất lúc 22:00)',
+          ts: '2026-12-22T15:00:00Z',
+          timeline: ['14:58:11 · ds01 (vid-3101) truy cập EMLP', '15:00:00 · pii.view tbl_khach_hang (620 dòng, 22:00 VN)', '15:00:04 · Rule Engine ghi V-1003']
+        }
+      ];
+
+      const rawLogs = [
+        { ts: '2026-12-22T02:00:00Z', actor: 'ds01', action: 'pii.view', resource: 'tbl_khach_hang (120 rows) · vid-3101 · ds01@company.com · 09:00 VN', result: 'success' },
+        { ts: '2026-12-22T15:00:00Z', actor: 'ds01', action: 'pii.view', resource: 'tbl_khach_hang (620 rows) · vid-3101 · ds01@company.com · 22:00 VN', result: 'success' },
+        { ts: '2026-12-22T15:02:00Z', actor: 'ds01', action: 'pii.view', resource: 'R-PII-QUOTA · tbl_khach_hang · ticket GOV-204', result: 'success' },
+        { ts: '2026-12-22T15:05:00Z', actor: 'ds01', action: 'pii.view', resource: 'R-PII-CRITICAL · ticket GOV-205 · khóa TTL 4h chờ duyệt', result: 'success' },
+        { ts: '2026-12-22T15:06:00Z', actor: 'ds01', action: 'pii.view', resource: 'Approval Center · yêu cầu khóa quyền TTL 4h', result: 'success' }
+      ];
+
+      const rules = [
+        { id: 'R-PII-OFFHOURS', name: 'PII ngoài giờ', severity: 'Trung bình', mode: 'Active', enabled: true, yaml: 'id: R-PII-OFFHOURS\nmode: active\nseverity: medium\nmatch: action == "pii.view" && resource.classification == "PII"\ncondition: hour(ts) < 7 || hour(ts) >= 20 || day_of_week(ts) in ["SAT", "SUN"]\nactions: [alert("#gov-alerts")]' },
+        { id: 'R-PII-QUOTA', name: 'PII quá ngưỡng', severity: 'Trung bình', mode: 'Active', enabled: true, yaml: 'id: R-PII-QUOTA\nmode: active\nseverity: medium\nmatch: action == "pii.view" && resource.classification == "PII"\ncondition: rows_viewed_per_hour > 500\nactions: [alert("#gov-alerts"), ticket.create]' },
+        { id: 'R-PII-CRITICAL', name: 'PII nghiêm trọng', severity: 'Cao', mode: 'Active', enabled: true, yaml: 'id: R-PII-CRITICAL\nmode: active\nseverity: high\nmatch: action == "pii.view" && resource.classification == "PII"\ncondition: (rows_viewed_per_hour > 500 && (hour(ts) < 7 || hour(ts) >= 20 || day_of_week(ts) in ["SAT", "SUN"])) || rows_viewed_per_hour > 1000\nactions: [alert.urgent, ticket.create, approval.request("iam.suspend_sensitive", ttl="4h")]' },
+        { id: 'R-AI-EXPORT-OFFHOURS', name: 'Xuất lớn ngoài giờ (AI gợi ý) · AI đề xuất · Chờ duyệt lên Active', severity: 'Trung bình', mode: 'Shadow', enabled: true, note: 'AI đề xuất · Chờ duyệt lên Active', yaml: 'id: R-AI-EXPORT-OFFHOURS\nmode: shadow\nseverity: medium\nsource: ai_suggestion\nnote: "AI chỉ đề xuất, Admin là người duyệt"\nmatch: action == "data.export"\ncondition: bytes > baseline * 5 && (hour(ts) < 7 || hour(ts) >= 20 || day_of_week(ts) in ["SAT", "SUN"])\nactions: [shadow.alert, review.request]' },
+        { id: 'R-IAM-SELF', name: 'Tự nâng quyền', severity: 'Cao', mode: 'Active', enabled: true, phaseLater: true, yaml: 'id: R-IAM-SELF\nmode: active\nseverity: high' },
+        { id: 'R-IAM-ADHOC', name: 'Đổi quyền đột xuất', severity: 'Cao', mode: 'Active', enabled: true, phaseLater: true, yaml: 'id: R-IAM-ADHOC\nmode: active\nseverity: high' },
+        { id: 'R-SOD-MODEL', name: 'Vi phạm tách nhiệm train == approve', severity: 'Cao', mode: 'Shadow', enabled: true, phaseLater: true, yaml: 'id: R-SOD-MODEL\nmode: shadow\nseverity: high' },
+        { id: 'R-FEAT-PROD', name: 'Sửa feature đang chạy', severity: 'Trung bình', mode: 'Shadow', enabled: true, phaseLater: true, yaml: 'id: R-FEAT-PROD\nmode: shadow\nseverity: medium' }
+      ];
+
+      const reports = [
+        { period: 'Tuần 51 (14/12 – 20/12/2026)', events: 1420, violations: '4 (MTTR: 1.8h)', hashRange: '0000… → a91f…', chain: 'VALID ✓', kms: 'kms-key-2026-sig#11' }
+      ];
+
+      return { violations, logs: buildChainedLogs(rawLogs), rules, reports, tamperedIdx: -1 };
+    }
+
+    function appendAuditLog(actor, action, resource, result = 'success', timestamp = simTime) {
+      const prev = state.logs[state.logs.length - 1].hash;
+      const ts = timestamp.toISOString();
+      const payload = `${ts}|${actor}|${action}|${resource}|${result}`;
+      const hash = simpleHash(`${prev}|${payload}`);
+      state.logs.push({ seq: state.logs.length + 1, ts, actor, action, resource, result, prev_hash: prev, hash });
+    }
+
+    let activeRole = 'sec_admin';
+    let simTime = new Date(2026, 11, 23, 10, 0, 0);
+    let generatedViolationSeq = 1006;
+
+    function isOffHours(date) {
+      const day = date.getDay();
+      const hour = date.getHours();
+      return day === 0 || day === 6 || hour < 7 || hour >= 20;
+    }
+
+    function renderClock() {
+      const dayNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('simClock').textContent = `${dayNames[simTime.getDay()]} ${pad(simTime.getDate())}/${pad(simTime.getMonth() + 1)}/${simTime.getFullYear()} ${pad(simTime.getHours())}:${pad(simTime.getMinutes())}`;
+      document.getElementById('offHoursBadge').classList.toggle('visible', isOffHours(simTime));
+    }
+
+    function advanceHour() {
+      simTime.setHours(simTime.getHours() + 1);
+      renderClock();
+    }
+
+    function setTimePreset(preset) {
+      if (preset === 'business' || preset === 'offhours') {
+        simTime.setHours(preset === 'business' ? 9 : 22, 0, 0, 0);
+      } else {
+        const daysUntilSunday = (7 - simTime.getDay()) % 7;
+        simTime.setDate(simTime.getDate() + (daysUntilSunday || 7));
+        simTime.setHours(10, 0, 0, 0);
+      }
+      renderClock();
+    }
+
+    function changeRole(role) {
+      activeRole = role;
+      document.body.classList.toggle('non-admin', role !== 'sec_admin');
+      if (role !== 'sec_admin' && document.getElementById('tab-approval').classList.contains('active')) {
+        switchTab('monitor', document.querySelector('.nav-item'));
+      }
+      renderRules();
+    }
+
+    function tryReadPII() {
+      const actor = activeRole;
+      const eventTime = new Date(simTime);
+      if (apiLive) { apiReadPII(actor, eventTime); return; }
+      tryReadPIILocal(actor, eventTime);
+    }
+
+    function tryReadPIILocal(actor, eventTime) {
+      const v = state.violations.find(x => x.actor === actor && x.locked);
+      const denied = Boolean(v);
+      const resource = denied ? 'tbl_khach_hang · attempted after TTL lock' : 'tbl_khach_hang (120 rows)';
+      appendAuditLog(actor, 'pii.view', resource, denied ? 'denied' : 'success', eventTime);
+      let alertText = '';
+      if (!denied && actor !== 'sec_admin' && isOffHours(eventTime)) {
+        const id = `V-${generatedViolationSeq++}`;
+        const vid = actor === 'ds01' ? 'vid-3101' : 'vid-3102';
+        const localTime = eventTime.toLocaleString('vi-VN');
+        state.violations.unshift({
+          id, rule: 'R-PII-OFFHOURS', ruleName: 'PII ngoài giờ', actor, vid,
+          email: `${actor}@company.com`, severity: 'Trung bình', status: 'Chờ xử lý',
+          locked: false, actionTaken: 'Cảnh báo #gov-alerts', ts: eventTime.toISOString(),
+          timeline: [`${localTime} · pii.view tbl_khach_hang (120 dòng)`, `${localTime} · Rule Engine ghi ${id} & cảnh báo #gov-alerts`]
+        });
+        alertText = `<br><strong>Vi phạm ${id} · R-PII-OFFHOURS (Trung bình)</strong> — đã bắn cảnh báo #gov-alerts.`;
+      }
+      renderLogs();
+      renderViolations();
+      const msg = denied ? `${actor}: pii.view bị từ chối (denied) do quyền đang bị khóa TTL 4h.` : `${actor}: pii.view thành công (success), tbl_khach_hang (120 dòng) lúc ${eventTime.toLocaleString('vi-VN')}.${alertText}`;
+      document.getElementById('modalTitle').textContent = 'Kết quả thao tác Đọc PII';
+      document.getElementById('modalBody').innerHTML = `<div class="info-box">${msg}<br><strong>Đã ghi vào Audit Log.</strong></div>`;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function switchTab(tabId, btn) {
+      if (tabId === 'approval' && activeRole !== 'sec_admin') return;
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (apiLive) refreshFromApi();
+    }
+
+    function toggleFeatureFlag() {
+      const on = document.getElementById('featureFlag').checked;
+      document.getElementById('disabledBanner').style.display = on ? 'none' : 'block';
+    }
+
+    function updateKPIs() {
+      const total = state.violations.length;
+      const highOpen = state.violations.filter(v => v.severity === 'Cao' && v.status !== 'Đã xác nhận' && v.status !== 'False positive').length;
+      const locked = state.violations.filter(v => v.locked).length;
+      const approvals = state.violations.filter(v => v.needsApproval).length;
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiHigh').textContent = highOpen;
+      document.getElementById('kpiLocked').textContent = locked;
+      document.getElementById('navOpenCount').textContent = state.violations.filter(v => v.status.includes('Chờ')).length;
+      document.getElementById('navApprovalCount').textContent = approvals;
+    }
+
+    function renderViolations() {
+      const sev = document.getElementById('filterSev').value;
+      const rule = document.getElementById('filterRule').value;
+      const q = document.getElementById('filterUser').value.toLowerCase().trim();
+      const rows = state.violations.filter(v =>
+        (sev === 'all' || v.severity === sev) &&
+        (rule === 'all' || v.rule === rule) &&
+        (!q || v.actor.toLowerCase().includes(q) || v.id.toLowerCase().includes(q))
+      );
+      const tbody = document.getElementById('violationsBody');
+      tbody.innerHTML = rows.map(v => `
+        <tr>
+          <td><code>${v.id}</code></td>
+          <td><strong>${v.ruleName}</strong><br/><span style="font-size:11.5px;color:#6b7280">${v.rule}</span></td>
+          <td><strong>${v.actor}</strong><br/><span style="font-size:11.5px;color:#6b7280">${v.vid}</span></td>
+          <td><span class="badge ${v.severity === 'Cao' ? 'b-high' : 'b-med'}">${v.severity}</span></td>
+          <td><span class="badge ${v.locked ? 'b-high' : (v.status === 'False positive' ? 'b-gray' : 'b-info')}">${v.locked ? 'Đã khóa TTL 4h' : v.status}</span></td>
+          <td style="font-size:12.5px">${v.actionTaken}</td>
+          <td><button class="btn btn-outline" onclick="openViolation('${v.id}')">Xem chi tiết</button></td>
+        </tr>
+      `).join('');
+      updateKPIs();
+    }
+
+    function openViolation(id) {
+      const v = state.violations.find(x => x.id === id);
+      document.getElementById('modalTitle').textContent = `Chi tiết vi phạm ${v.id} — ${v.ruleName}`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="info-grid">
+          <div class="info-box"><strong>Identity Map (gộp danh tính)</strong>${v.actor} ↔ ${v.vid} ↔ ${v.email}</div>
+          <div class="info-box"><strong>Action đã thực thi</strong>${v.actionTaken}</div>
+        </div>
+        <div class="info-box" style="margin-bottom:12px;">
+          <strong>Dòng thời gian event liên quan</strong>
+          <ul style="padding-left:18px; margin-top:6px;">
+            ${v.timeline.map(t => `<li style="margin-bottom:4px;">${t}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-brand admin-only" onclick="setViolationStatus('${v.id}', 'Đã xác nhận')">Xác nhận vi phạm</button>
+          <button class="btn btn-outline admin-only" onclick="setViolationStatus('${v.id}', 'False positive')">Đánh dấu False positive</button>
+          ${v.locked ? `<button class="btn btn-ok admin-only" onclick="unlockViolation('${v.id}')">Mở khóa quyền (rollback)</button>` : ''}
+        </div>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    async function setViolationStatus(id, status) {
+      if (activeRole !== 'sec_admin') return;
+      if (apiLive) {
+        try {
+          await apiAction(`/api/violations/${encodeURIComponent(id)}/action`, { decision: status === 'False positive' ? 'false_positive' : 'confirmed', reason: status, admin_id: activeRole });
+          closeModal(); await refreshFromApi(); return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      const v = state.violations.find(x => x.id === id);
+      if (!v) return;
+      v.status = status;
+      v.needsApproval = false;
+      appendAuditLog('sec_admin', 'iam.role.grant', `update:${id}->${status}`);
+      closeModal(); renderAll();
+    }
+
+    async function unlockViolation(id) {
+      if (activeRole !== 'sec_admin') return;
+      if (apiLive) {
+        try {
+          await apiAction(`/api/violations/${encodeURIComponent(id)}/action`, { unlock: true, admin_id: activeRole });
+          closeModal(); await refreshFromApi(); return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      const v = state.violations.find(x => x.id === id);
+      if (!v) return;
+      v.locked = false;
+      v.status = 'Đã mở khóa';
+      v.actionTaken = 'Admin đã gọi rollback() mở khóa quyền';
+      appendAuditLog('system_actor', 'iam.suspend_sensitive', `rollback:${v.actor}`);
+      closeModal(); renderAll();
+    }
+
+    function renderApprovals() {
+      const pending = state.violations.filter(v => v.needsApproval);
+      const wrap = document.getElementById('approvalList');
+      if (!pending.length) {
+        wrap.innerHTML = `<p style="color:#4b5563;font-size:13.5px;">Không có yêu cầu duyệt chéo nào đang chờ.</p>`;
+        return;
+      }
+      wrap.innerHTML = pending.map(v => `
+        <div class="info-box" style="padding:16px; border-color:#fecdd3; background:#fff1f3;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="font-size:14.5px; color:#a61126;">${v.id} · ${v.ruleName} (${v.rule})</strong>
+              <div>Actor: <strong>${v.actor}</strong> (${v.vid} ↔ ${v.email}) · Đề xuất: <strong>Khóa quyền nhạy cảm TTL 4h</strong></div>
+            </div>
+            <span class="badge b-high">Rủi ro Cao</span>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" id="reason-${v.id}" placeholder="Nhập lý do duyệt / từ chối..." style="flex:1; min-width:220px;" />
+            <button class="btn btn-brand" onclick="approveLock('${v.id}')">Phê duyệt khóa quyền</button>
+            <button class="btn btn-outline" onclick="rejectLock('${v.id}')">Từ chối</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function approveLock(id) {
+      if (activeRole !== 'sec_admin') return;
+      const v = state.violations.find(x => x.id === id);
+      const reason = (document.getElementById('reason-' + id).value || 'Admin phê duyệt').trim();
+      if (apiLive) {
+        try {
+          await apiAction(`/api/violations/${encodeURIComponent(id)}/action`, { decision: 'confirmed', lock: true, reason, admin_id: activeRole });
+          await refreshFromApi(); return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      if (!v) return;
+      v.needsApproval = false;
+      v.locked = true;
+      v.status = 'Đã duyệt khóa';
+      v.actionTaken = `Đã khóa V-ID + UC (TTL 4h) · Lý do: ${reason}`;
+      appendAuditLog('system_actor', 'iam.suspend_sensitive', `lock_4h:${v.actor} (${id})`);
+      renderAll();
+    }
+
+    async function rejectLock(id) {
+      if (activeRole !== 'sec_admin') return;
+      const v = state.violations.find(x => x.id === id);
+      const reason = (document.getElementById('reason-' + id).value || 'Từ chối khóa').trim();
+      if (apiLive) {
+        try {
+          await apiAction(`/api/violations/${encodeURIComponent(id)}/action`, { decision: 'false_positive', reason, admin_id: activeRole });
+          await refreshFromApi(); return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      if (!v) return;
+      v.needsApproval = false;
+      v.status = 'False positive';
+      v.actionTaken = `Admin từ chối khóa · Lý do: ${reason}`;
+      appendAuditLog('sec_admin', 'iam.role.grant', `reject_lock:${id}`);
+      renderAll();
+    }
+
+    function renderLogs() {
+      const actorQ = document.getElementById('logActorFilter').value.toLowerCase().trim();
+      const act = document.getElementById('logActionFilter').value;
+      const rows = state.logs.filter(l =>
+        (!actorQ || l.actor.toLowerCase().includes(actorQ)) &&
+        (act === 'all' || l.action === act)
+      );
+      document.getElementById('logsBody').innerHTML = rows.map(l => `
+        <tr class="${state.tamperedIdx === l.seq - 1 ? 'tampered' : ''}">
+          <td>${l.seq}</td>
+          <td style="font-size:12px">${l.ts}</td>
+          <td><strong>${l.actor}</strong></td>
+          <td><code>${l.action}</code></td>
+          <td>${l.resource}</td>
+          <td><span class="badge ${l.result === 'denied' ? 'b-high' : 'b-ok'}">${l.result}</span></td>
+          <td><code>${l.prev_hash.slice(0, 8)}…</code></td>
+          <td><code>${l.hash.slice(0, 8)}…</code></td>
+        </tr>
+      `).join('');
+    }
+
+    async function verifyChain() {
+      const banner = document.getElementById('chainBanner');
+      if (apiLive) {
+        try {
+          const response = await apiRequest('/api/audit-logs/verify', { method: 'POST', body: '{}' });
+          const result = await response.json();
+          if (result.valid) {
+            banner.className = 'status-banner ok';
+            banner.textContent = `Chain Databricks hợp lệ đến bản ghi mới nhất (#${result.checked_count}) ✓`;
+          } else {
+            state.tamperedIdx = state.logs.findIndex(row => row.id === result.broken_at_id);
+            banner.className = 'status-banner err';
+            banner.textContent = `CẢNH BÁO: Chuỗi hash bị gãy tại ${result.broken_at_id || 'bản ghi không xác định'}.`;
+            renderLogs();
+          }
+          return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      let prev = '0000000000000000';
+      for (let i = 0; i < state.logs.length; i++) {
+        const l = state.logs[i];
+        const expected = simpleHash(`${prev}|${l.ts}|${l.actor}|${l.action}|${l.resource}|${l.result}`);
+        if (l.prev_hash !== prev || l.hash !== expected) {
+          banner.className = 'status-banner err';
+          banner.textContent = `CẢNH BÁO: Chuỗi hash bị gãy tại bản ghi #${l.seq} (${l.actor} · ${l.action})! Dữ liệu có dấu hiệu bị sửa trái phép.`;
+          return;
+        }
+        prev = l.hash;
+      }
+      banner.className = 'status-banner ok';
+      banner.textContent = `Chain hợp lệ đến bản ghi mới nhất (#${state.logs.length}) ✓ — Không phát hiện sửa đổi.`;
+    }
+
+    async function simulateTamper() {
+      if (state.logs.length < 3) return;
+      if (apiLive) {
+        try {
+          const target = state.logs[2];
+          const response = await apiRequest('/api/audit-logs/verify', { method: 'POST', body: JSON.stringify({ tamper_row_id: target.id }) });
+          const result = await response.json();
+          state.tamperedIdx = state.logs.findIndex(row => row.id === result.broken_at_id);
+          const banner = document.getElementById('chainBanner');
+          banner.className = 'status-banner err';
+          banner.textContent = `Mô phỏng sửa trên bản sao: phát hiện bản ghi ${result.broken_at_id}. Databricks không bị thay đổi.`;
+          renderLogs();
+          return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      state.tamperedIdx = 2;
+      state.logs[2].resource = 'mdl_fraud_v3 [EDITED]';
+      renderLogs();
+      verifyChain();
+    }
+
+    function renderRules() {
+      document.getElementById('rulesBody').innerHTML = state.rules.map((r, i) => `
+        <tr>
+          <td><code>${r.id}</code></td>
+          <td><strong class="${r.phaseLater ? 'phase-later' : ''}">${r.name}</strong>${r.note ? `<br><span class="badge b-info">${r.note}</span>` : ''}${r.phaseLater ? '<br><span class="phase-note">Starter pack — Phase sau</span>' : ''}</td>
+          <td><span class="badge ${r.severity === 'Cao' ? 'b-high' : 'b-med'}">${r.severity}</span></td>
+          <td><button class="btn admin-only ${r.mode === 'Active' ? 'btn-ok' : 'btn-warn'}" onclick="toggleRuleMode(${i})">${r.mode}</button><span class="role-readonly badge b-gray">${r.mode}</span></td>
+          <td>
+            <label class="switch admin-only">
+              <input type="checkbox" ${r.enabled ? 'checked' : ''} onchange="toggleRuleEnabled(${i}, this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </td>
+          <td><button class="btn btn-outline" onclick="viewYaml(${i})">Xem YAML</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function toggleRuleMode(i) {
+      if (activeRole !== 'sec_admin') return;
+      const nextMode = state.rules[i].mode === 'Active' ? 'shadow' : 'active';
+      if (apiLive) {
+        try {
+          await apiRequest(`/api/rules/${encodeURIComponent(state.rules[i].id)}/update`, { method: 'PATCH', body: JSON.stringify({ mode: nextMode }) });
+          await refreshFromApi(); return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      state.rules[i].mode = state.rules[i].mode === 'Active' ? 'Shadow' : 'Active';
+      renderRules();
+    }
+
+    async function toggleRuleEnabled(i, enabled) {
+      if (activeRole !== 'sec_admin') return;
+      if (apiLive) {
+        try {
+          await apiRequest(`/api/rules/${encodeURIComponent(state.rules[i].id)}/update`, { method: 'PATCH', body: JSON.stringify({ enabled }) });
+          await refreshFromApi(); return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      state.rules[i].enabled = enabled;
+      renderRules();
+    }
+
+    function viewYaml(i) {
+      const r = state.rules[i];
+      document.getElementById('modalTitle').textContent = `Cấu hình YAML — ${r.id}`;
+      document.getElementById('modalBody').innerHTML = `<pre class="yaml-box">${r.yaml}</pre>`;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function renderReports() {
+      document.getElementById('reportsBody').innerHTML = state.reports.map(rep => `
+        <tr>
+          <td><strong>${rep.period}</strong></td>
+          <td>${rep.events}</td>
+          <td>${rep.violations}</td>
+          <td><code>${rep.hashRange}</code></td>
+          <td><span class="badge b-ok">${rep.chain}</span></td>
+          <td><code>${rep.kms}</code></td>
+        </tr>
+      `).join('');
+    }
+
+    function createReportSnapshot() {
+      const first = state.logs[0].hash.slice(0, 6);
+      const last = state.logs[state.logs.length - 1].hash.slice(0, 6);
+      state.reports.unshift({
+        period: `Snapshot (23/12/2026 10:00)`,
+        events: state.logs.length,
+        violations: `${state.violations.length} (đang theo dõi)`,
+        hashRange: `${first}… → ${last}…`,
+        chain: state.tamperedIdx >= 0 ? 'BROKEN ✗' : 'VALID ✓',
+        kms: `kms-key-2026-sig#${12 + state.reports.length}`
+      });
+      renderReports();
+    }
+
+    async function exportReportsCSV() {
+      if (apiLive) {
+        try {
+          const response = await apiRequest('/api/reports/weekly?format=csv');
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(await response.blob());
+          link.download = 'governance-weekly-report.csv';
+          link.click();
+          URL.revokeObjectURL(link.href);
+          return;
+        } catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      const lines = ['period,events,violations,hash_range,verify_chain,kms_signature'];
+      state.reports.forEach(r => lines.push(`"${r.period}",${r.events},"${r.violations}","${r.hashRange}","${r.chain}","${r.kms}"`));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'governance-audit-reports.csv';
+      a.click();
+    }
+
+    async function downloadReport(format) {
+      if (!apiLive) { if (format === 'csv') exportReportsCSV(); return; }
+      try {
+        const response = await apiRequest(`/api/reports/weekly?format=${format}`);
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(await response.blob());
+        link.download = `governance-weekly-report.${format}`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      } catch (_) { apiLive = false; setConnectionBadge(false); if (format === 'csv') exportReportsCSV(); }
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function renderAll() {
+      renderViolations();
+      renderApprovals();
+      renderLogs();
+      renderRules();
+      renderReports();
+    }
+
+    async function resetDemo() {
+      if (apiLive) {
+        try { await apiAction('/api/demo/reset', {}); }
+        catch (_) { apiLive = false; setConnectionBadge(false); }
+      }
+      state = getInitialState();
+      simTime = new Date(2026, 11, 23, 10, 0, 0);
+      generatedViolationSeq = 1006;
+      renderClock();
+      activeRole = 'sec_admin';
+      document.getElementById('activeRole').value = 'sec_admin';
+      document.body.classList.remove('non-admin');
+      document.getElementById('featureFlag').checked = true;
+      document.getElementById('disabledBanner').style.display = 'none';
+      document.getElementById('chainBanner').className = 'status-banner';
+      renderAll();
+      if (apiLive) await refreshFromApi();
+    }
+
+    resetDemo();
+    initializeApi();
+  </script>
+</body>
+</html>
+
+
+
+
