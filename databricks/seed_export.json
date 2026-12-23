@@ -1,0 +1,1712 @@
+{
+  "cust_profile": [
+    {
+      "id": 1,
+      "full_name": "Synthetic Customer 01",
+      "phone": "0900000001",
+      "cccd": "000000000001"
+    },
+    {
+      "id": 2,
+      "full_name": "Synthetic Customer 02",
+      "phone": "0900000002",
+      "cccd": "000000000002"
+    },
+    {
+      "id": 3,
+      "full_name": "Synthetic Customer 03",
+      "phone": "0900000003",
+      "cccd": "000000000003"
+    },
+    {
+      "id": 4,
+      "full_name": "Synthetic Customer 04",
+      "phone": "0900000004",
+      "cccd": "000000000004"
+    },
+    {
+      "id": 5,
+      "full_name": "Synthetic Customer 05",
+      "phone": "0900000005",
+      "cccd": "000000000005"
+    },
+    {
+      "id": 6,
+      "full_name": "Synthetic Customer 06",
+      "phone": "0900000006",
+      "cccd": "000000000006"
+    },
+    {
+      "id": 7,
+      "full_name": "Synthetic Customer 07",
+      "phone": "0900000007",
+      "cccd": "000000000007"
+    },
+    {
+      "id": 8,
+      "full_name": "Synthetic Customer 08",
+      "phone": "0900000008",
+      "cccd": "000000000008"
+    },
+    {
+      "id": 9,
+      "full_name": "Synthetic Customer 09",
+      "phone": "0900000009",
+      "cccd": "000000000009"
+    },
+    {
+      "id": 10,
+      "full_name": "Synthetic Customer 10",
+      "phone": "0900000010",
+      "cccd": "000000000010"
+    },
+    {
+      "id": 11,
+      "full_name": "Synthetic Customer 11",
+      "phone": "0900000011",
+      "cccd": "000000000011"
+    },
+    {
+      "id": 12,
+      "full_name": "Synthetic Customer 12",
+      "phone": "0900000012",
+      "cccd": "000000000012"
+    },
+    {
+      "id": 13,
+      "full_name": "Synthetic Customer 13",
+      "phone": "0900000013",
+      "cccd": "000000000013"
+    },
+    {
+      "id": 14,
+      "full_name": "Synthetic Customer 14",
+      "phone": "0900000014",
+      "cccd": "000000000014"
+    },
+    {
+      "id": 15,
+      "full_name": "Synthetic Customer 15",
+      "phone": "0900000015",
+      "cccd": "000000000015"
+    },
+    {
+      "id": 16,
+      "full_name": "Synthetic Customer 16",
+      "phone": "0900000016",
+      "cccd": "000000000016"
+    },
+    {
+      "id": 17,
+      "full_name": "Synthetic Customer 17",
+      "phone": "0900000017",
+      "cccd": "000000000017"
+    },
+    {
+      "id": 18,
+      "full_name": "Synthetic Customer 18",
+      "phone": "0900000018",
+      "cccd": "000000000018"
+    },
+    {
+      "id": 19,
+      "full_name": "Synthetic Customer 19",
+      "phone": "0900000019",
+      "cccd": "000000000019"
+    },
+    {
+      "id": 20,
+      "full_name": "Synthetic Customer 20",
+      "phone": "0900000020",
+      "cccd": "000000000020"
+    },
+    {
+      "id": 21,
+      "full_name": "Synthetic Customer 21",
+      "phone": "0900000021",
+      "cccd": "000000000021"
+    },
+    {
+      "id": 22,
+      "full_name": "Synthetic Customer 22",
+      "phone": "0900000022",
+      "cccd": "000000000022"
+    },
+    {
+      "id": 23,
+      "full_name": "Synthetic Customer 23",
+      "phone": "0900000023",
+      "cccd": "000000000023"
+    },
+    {
+      "id": 24,
+      "full_name": "Synthetic Customer 24",
+      "phone": "0900000024",
+      "cccd": "000000000024"
+    },
+    {
+      "id": 25,
+      "full_name": "Synthetic Customer 25",
+      "phone": "0900000025",
+      "cccd": "000000000025"
+    },
+    {
+      "id": 26,
+      "full_name": "Synthetic Customer 26",
+      "phone": "0900000026",
+      "cccd": "000000000026"
+    },
+    {
+      "id": 27,
+      "full_name": "Synthetic Customer 27",
+      "phone": "0900000027",
+      "cccd": "000000000027"
+    },
+    {
+      "id": 28,
+      "full_name": "Synthetic Customer 28",
+      "phone": "0900000028",
+      "cccd": "000000000028"
+    },
+    {
+      "id": 29,
+      "full_name": "Synthetic Customer 29",
+      "phone": "0900000029",
+      "cccd": "000000000029"
+    },
+    {
+      "id": 30,
+      "full_name": "Synthetic Customer 30",
+      "phone": "0900000030",
+      "cccd": "000000000030"
+    },
+    {
+      "id": 31,
+      "full_name": "Synthetic Customer 31",
+      "phone": "0900000031",
+      "cccd": "000000000031"
+    },
+    {
+      "id": 32,
+      "full_name": "Synthetic Customer 32",
+      "phone": "0900000032",
+      "cccd": "000000000032"
+    },
+    {
+      "id": 33,
+      "full_name": "Synthetic Customer 33",
+      "phone": "0900000033",
+      "cccd": "000000000033"
+    },
+    {
+      "id": 34,
+      "full_name": "Synthetic Customer 34",
+      "phone": "0900000034",
+      "cccd": "000000000034"
+    },
+    {
+      "id": 35,
+      "full_name": "Synthetic Customer 35",
+      "phone": "0900000035",
+      "cccd": "000000000035"
+    },
+    {
+      "id": 36,
+      "full_name": "Synthetic Customer 36",
+      "phone": "0900000036",
+      "cccd": "000000000036"
+    },
+    {
+      "id": 37,
+      "full_name": "Synthetic Customer 37",
+      "phone": "0900000037",
+      "cccd": "000000000037"
+    },
+    {
+      "id": 38,
+      "full_name": "Synthetic Customer 38",
+      "phone": "0900000038",
+      "cccd": "000000000038"
+    },
+    {
+      "id": 39,
+      "full_name": "Synthetic Customer 39",
+      "phone": "0900000039",
+      "cccd": "000000000039"
+    },
+    {
+      "id": 40,
+      "full_name": "Synthetic Customer 40",
+      "phone": "0900000040",
+      "cccd": "000000000040"
+    },
+    {
+      "id": 41,
+      "full_name": "Synthetic Customer 41",
+      "phone": "0900000041",
+      "cccd": "000000000041"
+    },
+    {
+      "id": 42,
+      "full_name": "Synthetic Customer 42",
+      "phone": "0900000042",
+      "cccd": "000000000042"
+    },
+    {
+      "id": 43,
+      "full_name": "Synthetic Customer 43",
+      "phone": "0900000043",
+      "cccd": "000000000043"
+    },
+    {
+      "id": 44,
+      "full_name": "Synthetic Customer 44",
+      "phone": "0900000044",
+      "cccd": "000000000044"
+    },
+    {
+      "id": 45,
+      "full_name": "Synthetic Customer 45",
+      "phone": "0900000045",
+      "cccd": "000000000045"
+    },
+    {
+      "id": 46,
+      "full_name": "Synthetic Customer 46",
+      "phone": "0900000046",
+      "cccd": "000000000046"
+    },
+    {
+      "id": 47,
+      "full_name": "Synthetic Customer 47",
+      "phone": "0900000047",
+      "cccd": "000000000047"
+    },
+    {
+      "id": 48,
+      "full_name": "Synthetic Customer 48",
+      "phone": "0900000048",
+      "cccd": "000000000048"
+    },
+    {
+      "id": 49,
+      "full_name": "Synthetic Customer 49",
+      "phone": "0900000049",
+      "cccd": "000000000049"
+    },
+    {
+      "id": 50,
+      "full_name": "Synthetic Customer 50",
+      "phone": "0900000050",
+      "cccd": "000000000050"
+    }
+  ],
+  "identity_map": [
+    {
+      "vid": "vid-3101",
+      "email": "ds01@company.com",
+      "actor_id": "ds01",
+      "role": "ds"
+    },
+    {
+      "vid": "vid-3102",
+      "email": "mle02@company.com",
+      "actor_id": "mle02",
+      "role": "mle"
+    }
+  ],
+  "rule_config": [
+    {
+      "rule_id": "R-PII-OFFHOURS",
+      "name": "PII ngoài giờ",
+      "enabled": true,
+      "mode": "active",
+      "severity": "medium",
+      "condition_json": {
+        "hour_lt": 7,
+        "hour_gte": 20,
+        "weekends": true
+      },
+      "actions": [
+        "alert:#gov-alerts"
+      ]
+    },
+    {
+      "rule_id": "R-PII-THRESHOLD",
+      "name": "PII vượt ngưỡng",
+      "enabled": true,
+      "mode": "active",
+      "severity": "medium",
+      "condition_json": {
+        "rows_per_hour_gt": 500
+      },
+      "actions": [
+        "alert:#gov-alerts",
+        "ticket.create"
+      ]
+    },
+    {
+      "rule_id": "R-PII-CRITICAL",
+      "name": "PII nghiêm trọng",
+      "enabled": true,
+      "mode": "active",
+      "severity": "high",
+      "condition_json": {
+        "rows_per_hour_gt": 1000,
+        "large_offhours_access": true
+      },
+      "actions": [
+        "alert.urgent",
+        "ticket.create",
+        "approval.request:iam.suspend_sensitive:4h"
+      ]
+    },
+    {
+      "rule_id": "R-AI-EXPORT-OFFHOURS",
+      "name": "Xuất lớn ngoài giờ (AI gợi ý)",
+      "enabled": true,
+      "mode": "shadow",
+      "severity": "medium",
+      "condition_json": {
+        "bytes_over_baseline": 5,
+        "offhours": true
+      },
+      "actions": [
+        "shadow.alert",
+        "review.request"
+      ]
+    }
+  ],
+  "audit_bronze": [
+    {
+      "id": "evt-0001",
+      "ts": "2026-11-24T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "GENESIS",
+      "hash": "37fcb26de4992437e7e6db3c0f8f2d9ed0a8b726e36abe804f4adec854610e16",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0002",
+      "ts": "2026-11-24T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "37fcb26de4992437e7e6db3c0f8f2d9ed0a8b726e36abe804f4adec854610e16",
+      "hash": "829e6688d791857b1cb3b45d1aa8cebb2d31d0820fe6c899aca1ccaf416f2819",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0003",
+      "ts": "2026-11-25T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "829e6688d791857b1cb3b45d1aa8cebb2d31d0820fe6c899aca1ccaf416f2819",
+      "hash": "2e3ed98f5b90a90ff33668b7028f8b33d3c70316824c04d0d83a47969f266582",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0004",
+      "ts": "2026-11-25T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "2e3ed98f5b90a90ff33668b7028f8b33d3c70316824c04d0d83a47969f266582",
+      "hash": "86501a3f7be2321bacad8ade5bcbbbe0c252f09928e2a7228ae1692a0cced2f9",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0005",
+      "ts": "2026-11-25T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "86501a3f7be2321bacad8ade5bcbbbe0c252f09928e2a7228ae1692a0cced2f9",
+      "hash": "57c35ab14dcd4c7bdd12c2ffae90b3bc9b9386f871a6c921bbd33b0336b6182f",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0006",
+      "ts": "2026-11-26T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "57c35ab14dcd4c7bdd12c2ffae90b3bc9b9386f871a6c921bbd33b0336b6182f",
+      "hash": "21d9b1c84215fad04fd70459f3fe912d68b9f66d4fd85c07711de24c9ac62bc0",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0007",
+      "ts": "2026-11-26T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "21d9b1c84215fad04fd70459f3fe912d68b9f66d4fd85c07711de24c9ac62bc0",
+      "hash": "d34eb21029dc1a809c10b62541eebf1e9ec94265b460ed2f7d4f231dc3a50f13",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0008",
+      "ts": "2026-11-26T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "d34eb21029dc1a809c10b62541eebf1e9ec94265b460ed2f7d4f231dc3a50f13",
+      "hash": "cfcd3550b089123c500da6795a229428e30a7d41cc4dd59e85db5d428ada0844",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0009",
+      "ts": "2026-11-27T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "cfcd3550b089123c500da6795a229428e30a7d41cc4dd59e85db5d428ada0844",
+      "hash": "0ea6b61c5eb854ac48c92f00a1026ca81ecfe2fcbfc098a40e11248345cd867b",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0010",
+      "ts": "2026-11-27T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "0ea6b61c5eb854ac48c92f00a1026ca81ecfe2fcbfc098a40e11248345cd867b",
+      "hash": "557efcacd3c8c485f1662bbf4c0dbb49c04e76928ce4e15a9bb86d6ea32143cb",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0011",
+      "ts": "2026-11-28T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "557efcacd3c8c485f1662bbf4c0dbb49c04e76928ce4e15a9bb86d6ea32143cb",
+      "hash": "e34d383450144bf62b42011f2d218daf26529862b8980ead24f48f09910826b0",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0012",
+      "ts": "2026-11-28T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "e34d383450144bf62b42011f2d218daf26529862b8980ead24f48f09910826b0",
+      "hash": "4465d3aaa73acee704d0f519f06dc5cfb47852ff358b3b8a0ddab69cf5de760a",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0013",
+      "ts": "2026-11-28T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "4465d3aaa73acee704d0f519f06dc5cfb47852ff358b3b8a0ddab69cf5de760a",
+      "hash": "b20a4611e93081c39422969b2dfe79cb06363adba2fd9950a6621132a9110980",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0014",
+      "ts": "2026-11-29T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "b20a4611e93081c39422969b2dfe79cb06363adba2fd9950a6621132a9110980",
+      "hash": "d9a5e52bc018900966fa0a5bed2566f02fa4049881513a068d36bd4945ce3b9d",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0015",
+      "ts": "2026-11-29T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "d9a5e52bc018900966fa0a5bed2566f02fa4049881513a068d36bd4945ce3b9d",
+      "hash": "0496dc83e81c9bc5e55ec9484b43ea01983a43744b50d360e67637ab5aa610fa",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0016",
+      "ts": "2026-11-29T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "0496dc83e81c9bc5e55ec9484b43ea01983a43744b50d360e67637ab5aa610fa",
+      "hash": "0ad05e86c7c644ca63b014f4b92c13ba228d908de2c626dff86f3ec07e000853",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0017",
+      "ts": "2026-11-30T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "0ad05e86c7c644ca63b014f4b92c13ba228d908de2c626dff86f3ec07e000853",
+      "hash": "b354581487d5b1c97c49e24c8ef3020fda540cd70320f3118ac077954fc509c3",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0018",
+      "ts": "2026-11-30T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "b354581487d5b1c97c49e24c8ef3020fda540cd70320f3118ac077954fc509c3",
+      "hash": "444cae6187d08161a28095fd1f76b3fc1095eab7fd8336d647b6a0b7a74a10aa",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0019",
+      "ts": "2026-12-01T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "444cae6187d08161a28095fd1f76b3fc1095eab7fd8336d647b6a0b7a74a10aa",
+      "hash": "96714cb36d9ec97dec09150f4bddea1282ba0b5d2873f8d6bd1427eb14c6a396",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0020",
+      "ts": "2026-12-01T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "96714cb36d9ec97dec09150f4bddea1282ba0b5d2873f8d6bd1427eb14c6a396",
+      "hash": "6df44d014928236ae7229b2c0391fca8177fa5b4bf485f3d92ed9fe3c1d301f8",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0021",
+      "ts": "2026-12-01T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "6df44d014928236ae7229b2c0391fca8177fa5b4bf485f3d92ed9fe3c1d301f8",
+      "hash": "4647fbf161b75f9e22e297a3e9124b77310f9e107b5581e5f55d25ee5ba70b54",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0022",
+      "ts": "2026-12-02T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "4647fbf161b75f9e22e297a3e9124b77310f9e107b5581e5f55d25ee5ba70b54",
+      "hash": "19a1dcb9d8c9da9afe578ae04a61ebcbac1d531e67b76e7ad50905552c90b3c9",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0023",
+      "ts": "2026-12-02T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "19a1dcb9d8c9da9afe578ae04a61ebcbac1d531e67b76e7ad50905552c90b3c9",
+      "hash": "27415ac318e66e92beb483eec29802284ef1a6f7e5200f6e8d0ccf82b323beed",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0024",
+      "ts": "2026-12-02T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "27415ac318e66e92beb483eec29802284ef1a6f7e5200f6e8d0ccf82b323beed",
+      "hash": "a5d6eba2c099fbe26cb5e95dddf7daa73a1174a95fde4f890564df1c60fd0cda",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0025",
+      "ts": "2026-12-03T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "a5d6eba2c099fbe26cb5e95dddf7daa73a1174a95fde4f890564df1c60fd0cda",
+      "hash": "36cfd519ba87d25cbebc2b2f1b0faf097bbdb0660d285e550cd659c7a89fddba",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0026",
+      "ts": "2026-12-03T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "36cfd519ba87d25cbebc2b2f1b0faf097bbdb0660d285e550cd659c7a89fddba",
+      "hash": "989ba2ff5ff219dd49f1ac234370467d544415bd6e3fd33eb62fc01aae06da55",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0027",
+      "ts": "2026-12-04T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "989ba2ff5ff219dd49f1ac234370467d544415bd6e3fd33eb62fc01aae06da55",
+      "hash": "5ab09e7ad48a61ba63aa9ce5fa4d82d72691e98cc877c376952cfa563a89b765",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0028",
+      "ts": "2026-12-04T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "5ab09e7ad48a61ba63aa9ce5fa4d82d72691e98cc877c376952cfa563a89b765",
+      "hash": "d7c82ad8bd612e3bb59861c87271957633da18ba1cdeaa817919f2762ec44ecf",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0029",
+      "ts": "2026-12-04T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "d7c82ad8bd612e3bb59861c87271957633da18ba1cdeaa817919f2762ec44ecf",
+      "hash": "f738d324f755968f0fa698d97f80f9c348aa602285a69e8b497ad68aba0957a4",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0030",
+      "ts": "2026-12-05T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "f738d324f755968f0fa698d97f80f9c348aa602285a69e8b497ad68aba0957a4",
+      "hash": "8582f290b91b7b433b64d329c4ff34d96f9cf5893a0df94004c3431539cb40ca",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0031",
+      "ts": "2026-12-05T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "8582f290b91b7b433b64d329c4ff34d96f9cf5893a0df94004c3431539cb40ca",
+      "hash": "e0a5d941152cbe7ec7235fdcf3749d4673f9f2443a7a783b48580a1c4d3875c9",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0032",
+      "ts": "2026-12-05T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "e0a5d941152cbe7ec7235fdcf3749d4673f9f2443a7a783b48580a1c4d3875c9",
+      "hash": "81eef5bd35e90bc2510d93678c3520246255526a83a4ed8549b62dd826cbba2b",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0033",
+      "ts": "2026-12-06T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "81eef5bd35e90bc2510d93678c3520246255526a83a4ed8549b62dd826cbba2b",
+      "hash": "48913f34ef1a78e83518c33e4ab4aa7a3ec3c2dde6e755b95c81c45979d70ea5",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0034",
+      "ts": "2026-12-06T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "48913f34ef1a78e83518c33e4ab4aa7a3ec3c2dde6e755b95c81c45979d70ea5",
+      "hash": "06346ff7f969869e70fd17e1678408bc24299f9dd90728a5a2f27c77371576a6",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0035",
+      "ts": "2026-12-07T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "06346ff7f969869e70fd17e1678408bc24299f9dd90728a5a2f27c77371576a6",
+      "hash": "faff9a96bd97ba06c91189ee225d4ea8f644016ff25027e87803cbf1960a01ce",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0036",
+      "ts": "2026-12-07T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "faff9a96bd97ba06c91189ee225d4ea8f644016ff25027e87803cbf1960a01ce",
+      "hash": "93d58a7761d4a68f0ef30ae0ad5f9c74430b78b04b324abe7366c4504439d8bb",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0037",
+      "ts": "2026-12-07T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "93d58a7761d4a68f0ef30ae0ad5f9c74430b78b04b324abe7366c4504439d8bb",
+      "hash": "9d1027b344a21ba25d32707564608535f42c632a6122403d0203ca8d41f924cb",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0038",
+      "ts": "2026-12-08T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "9d1027b344a21ba25d32707564608535f42c632a6122403d0203ca8d41f924cb",
+      "hash": "d12687289f62c041a74db6bc8804c963c634ffb15b3b79958944be858b732a17",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0039",
+      "ts": "2026-12-08T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "d12687289f62c041a74db6bc8804c963c634ffb15b3b79958944be858b732a17",
+      "hash": "3cdbe9f5764b93b875924daf4fc80479442b7da2f08c230bf4f9c447ff0cc71a",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0040",
+      "ts": "2026-12-08T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "3cdbe9f5764b93b875924daf4fc80479442b7da2f08c230bf4f9c447ff0cc71a",
+      "hash": "3abba1d0b3719d1e01a39795ae42c646f65b38900fad95299890165a8c0f59d9",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0041",
+      "ts": "2026-12-09T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "3abba1d0b3719d1e01a39795ae42c646f65b38900fad95299890165a8c0f59d9",
+      "hash": "8c42752b0c7c5df1716c2eec56c763c1b02f14de9daaccc861adec861ed60a0a",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0042",
+      "ts": "2026-12-09T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "8c42752b0c7c5df1716c2eec56c763c1b02f14de9daaccc861adec861ed60a0a",
+      "hash": "bd6f2d0f97573037e9e9ed16f07c31db5474d17304616c0292026800f823187a",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0043",
+      "ts": "2026-12-10T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "bd6f2d0f97573037e9e9ed16f07c31db5474d17304616c0292026800f823187a",
+      "hash": "d3ebc303821b6a94f651e7cf1ee66a629525f025fecfefb63d16d31c6ff6f07d",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0044",
+      "ts": "2026-12-10T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "d3ebc303821b6a94f651e7cf1ee66a629525f025fecfefb63d16d31c6ff6f07d",
+      "hash": "e387e2f9fd22e2555f53d56feff384544b9125d4f838edc1f2fa56ab4c3a4f1f",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0045",
+      "ts": "2026-12-10T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "e387e2f9fd22e2555f53d56feff384544b9125d4f838edc1f2fa56ab4c3a4f1f",
+      "hash": "3ba89acd8f40f2c65e37c0bda725aa1817562793e7e40ee0c1ddee940a6d287d",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0046",
+      "ts": "2026-12-11T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "3ba89acd8f40f2c65e37c0bda725aa1817562793e7e40ee0c1ddee940a6d287d",
+      "hash": "2dcece78f5afc799608931efeecbbddbc8da0fbedbcb72f28f2bb3f09fb4e0d5",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0047",
+      "ts": "2026-12-11T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "2dcece78f5afc799608931efeecbbddbc8da0fbedbcb72f28f2bb3f09fb4e0d5",
+      "hash": "039b0fac750e838ffb38d529c0262e8fd8146e394c5bcb1a50e7df5dbb152b37",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0048",
+      "ts": "2026-12-11T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "039b0fac750e838ffb38d529c0262e8fd8146e394c5bcb1a50e7df5dbb152b37",
+      "hash": "3cb916474997e0b5e9fe67bb375dc984ee695ba612863d5e8e3d199cbad3bef4",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0049",
+      "ts": "2026-12-12T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "3cb916474997e0b5e9fe67bb375dc984ee695ba612863d5e8e3d199cbad3bef4",
+      "hash": "e939a3a6d5dadda188489ed73f10ebdc3e6730a438020f8c570327d59cb4d5c2",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0050",
+      "ts": "2026-12-12T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "e939a3a6d5dadda188489ed73f10ebdc3e6730a438020f8c570327d59cb4d5c2",
+      "hash": "695c65df2fa99cd3374b747868e23d21fd30bfa9e5f686a0bb509c391261c3a1",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0051",
+      "ts": "2026-12-13T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "695c65df2fa99cd3374b747868e23d21fd30bfa9e5f686a0bb509c391261c3a1",
+      "hash": "b87850240621415052b71a2342909eea96ed3cc6b3d4e162844eb8051156ab1d",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0052",
+      "ts": "2026-12-13T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "b87850240621415052b71a2342909eea96ed3cc6b3d4e162844eb8051156ab1d",
+      "hash": "f2df8b586509afdc656eb80b3fcf32afe02a09e8ef0ae667e44da786bc8baf40",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0053",
+      "ts": "2026-12-13T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "f2df8b586509afdc656eb80b3fcf32afe02a09e8ef0ae667e44da786bc8baf40",
+      "hash": "8def11613afb6e3cb7d4070a990dce97ca69c3cf4b4adaa6156f3e6f16d9fcad",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0054",
+      "ts": "2026-12-14T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "8def11613afb6e3cb7d4070a990dce97ca69c3cf4b4adaa6156f3e6f16d9fcad",
+      "hash": "d901fcc6e2311ab9a57ac37ce82c92c42c23d667fdbaee973b0f9d832514bd0a",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0055",
+      "ts": "2026-12-14T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "d901fcc6e2311ab9a57ac37ce82c92c42c23d667fdbaee973b0f9d832514bd0a",
+      "hash": "94a719c663356c63913b4b7163cc3fded8ac3e9c2f14c88961746e54bcee0786",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0056",
+      "ts": "2026-12-14T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "94a719c663356c63913b4b7163cc3fded8ac3e9c2f14c88961746e54bcee0786",
+      "hash": "e1925d4d2c344ac87ed980eb88dd55d87f43fcd4c907ddee0b26c8b41c612eeb",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0057",
+      "ts": "2026-12-15T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "e1925d4d2c344ac87ed980eb88dd55d87f43fcd4c907ddee0b26c8b41c612eeb",
+      "hash": "694a091d762b567726d2b068dddb8fe77c4415e2e67a2367b5e8f1ce080af0e3",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0058",
+      "ts": "2026-12-15T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "694a091d762b567726d2b068dddb8fe77c4415e2e67a2367b5e8f1ce080af0e3",
+      "hash": "1607209477bee6aa7bf28a1cd63cb3b9b30ebbb02cc7c8eaf3ec65b21882f206",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0059",
+      "ts": "2026-12-16T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "1607209477bee6aa7bf28a1cd63cb3b9b30ebbb02cc7c8eaf3ec65b21882f206",
+      "hash": "973f0bbf065bde6b04ecd8607763837ad2b107f443cb577c91df0a4c7bce4d0d",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0060",
+      "ts": "2026-12-16T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "973f0bbf065bde6b04ecd8607763837ad2b107f443cb577c91df0a4c7bce4d0d",
+      "hash": "08df8efd091532dcdf968a0cb16fee0892c4f4649d77e6d56964972977aeecc1",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0061",
+      "ts": "2026-12-16T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "08df8efd091532dcdf968a0cb16fee0892c4f4649d77e6d56964972977aeecc1",
+      "hash": "c946d1a087c89dfadba4021ef2d042021ee7f34c5d4c0b9b509b5e90c8709e82",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0062",
+      "ts": "2026-12-17T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "c946d1a087c89dfadba4021ef2d042021ee7f34c5d4c0b9b509b5e90c8709e82",
+      "hash": "6835c2054fd88deb30e8d03a697df7f6cf81cfebe5eae93a0d7cef56fe287c75",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0063",
+      "ts": "2026-12-17T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "6835c2054fd88deb30e8d03a697df7f6cf81cfebe5eae93a0d7cef56fe287c75",
+      "hash": "ef5f67d0a180395d0ac04eb0128636786da7ddfa8d7fb8f5d436f4d0a287e1f6",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0064",
+      "ts": "2026-12-17T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "ef5f67d0a180395d0ac04eb0128636786da7ddfa8d7fb8f5d436f4d0a287e1f6",
+      "hash": "7f0b6766dcef7707fba2bbbad1cd7050a21f3954061491d6a184760de4634d64",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0065",
+      "ts": "2026-12-18T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "7f0b6766dcef7707fba2bbbad1cd7050a21f3954061491d6a184760de4634d64",
+      "hash": "547e281b3c0f42cf66f84dc7060760704facf3315e5dd8f84ed6a92f5921b307",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0066",
+      "ts": "2026-12-18T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "547e281b3c0f42cf66f84dc7060760704facf3315e5dd8f84ed6a92f5921b307",
+      "hash": "dba890b891073f809be92c3ee72e3b3199223757161bd00535e00aae51c7f982",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0067",
+      "ts": "2026-12-19T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "dba890b891073f809be92c3ee72e3b3199223757161bd00535e00aae51c7f982",
+      "hash": "d85e89aa6bce1d2e724222ad6433badd86d4f4b3fd049453876850e4ec77e66b",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0068",
+      "ts": "2026-12-19T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "d85e89aa6bce1d2e724222ad6433badd86d4f4b3fd049453876850e4ec77e66b",
+      "hash": "86d377e22fb3406435d97a2b2aca14efb85759c3f5b98e93efc7a63a9558aac6",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0069",
+      "ts": "2026-12-19T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "86d377e22fb3406435d97a2b2aca14efb85759c3f5b98e93efc7a63a9558aac6",
+      "hash": "34292303792afc18a9af1deefdcebff70d8f6b352254e33327c4307d4203819c",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0070",
+      "ts": "2026-12-20T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "34292303792afc18a9af1deefdcebff70d8f6b352254e33327c4307d4203819c",
+      "hash": "41c02c3462a68623a9ec22e4659ed971876e06d68d55a351ab5211ea3c03539e",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0071",
+      "ts": "2026-12-20T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "41c02c3462a68623a9ec22e4659ed971876e06d68d55a351ab5211ea3c03539e",
+      "hash": "98b87c0856bfe05843a7be5e5d29477badd78c9fc5a938dfa47f99a55d742535",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0072",
+      "ts": "2026-12-20T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "98b87c0856bfe05843a7be5e5d29477badd78c9fc5a938dfa47f99a55d742535",
+      "hash": "d0d251b859a2df426d43aa849896dca6f284561025c85a5f3906e18d58bb0ae7",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    },
+    {
+      "id": "evt-0073",
+      "ts": "2026-12-21T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "d0d251b859a2df426d43aa849896dca6f284561025c85a5f3906e18d58bb0ae7",
+      "hash": "5def87b9cd2bd1ede3bf3896739bad561f52ad47ab0d6e30ba9550ec0477df23",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0074",
+      "ts": "2026-12-21T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "5def87b9cd2bd1ede3bf3896739bad561f52ad47ab0d6e30ba9550ec0477df23",
+      "hash": "d2f5714b12a8c1f371b9795822560c5bb6444a76f80fbcd82f68ddc4c0fcdd9d",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0075",
+      "ts": "2026-12-22T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "d2f5714b12a8c1f371b9795822560c5bb6444a76f80fbcd82f68ddc4c0fcdd9d",
+      "hash": "a7a7377a1dfb22bb23e6cee3c7ea3a8a4bb2f847c1470c92c0b7a2383c2949fc",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0076",
+      "ts": "2026-12-22T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "a7a7377a1dfb22bb23e6cee3c7ea3a8a4bb2f847c1470c92c0b7a2383c2949fc",
+      "hash": "4e3cb958c741d6b99ece210bbee894a57875886d12d041f814dfacedd16c7b28",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0077",
+      "ts": "2026-12-22T02:30:00Z",
+      "actor_id": "ds01",
+      "action": "data.export",
+      "resource_id": "synthetic_report.csv",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "4e3cb958c741d6b99ece210bbee894a57875886d12d041f814dfacedd16c7b28",
+      "hash": "28ef6e0addb5f52a2bfb74014ac830d4effbab1392c2ee9c69635efdf7d11124",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0078",
+      "ts": "2026-12-23T02:00:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone"
+      ],
+      "row_count": 120,
+      "result": "success",
+      "prev_hash": "28ef6e0addb5f52a2bfb74014ac830d4effbab1392c2ee9c69635efdf7d11124",
+      "hash": "ec432239340d8dc94331dd00c57b0039c7fd89e478b3e24861ca7d93ca650188",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0079",
+      "ts": "2026-12-23T02:15:00Z",
+      "actor_id": "ds01",
+      "action": "pii.view",
+      "resource_id": "tbl_khach_hang",
+      "pii_fields": [
+        "full_name",
+        "phone",
+        "cccd"
+      ],
+      "row_count": 620,
+      "result": "success",
+      "prev_hash": "ec432239340d8dc94331dd00c57b0039c7fd89e478b3e24861ca7d93ca650188",
+      "hash": "176bd9d46240c08854f77d15e82b15ee7360435b09e3b9b7d5a3464cd0aeb8ae",
+      "actor_roles": "ds",
+      "context": "{\"vid\": \"vid-3101\", \"email\": \"ds01@company.com\"}"
+    },
+    {
+      "id": "evt-0080",
+      "ts": "2026-12-23T02:30:00Z",
+      "actor_id": "mle02",
+      "action": "feature.update",
+      "resource_id": "feat_churn_v2",
+      "pii_fields": [],
+      "row_count": 0,
+      "result": "success",
+      "prev_hash": "176bd9d46240c08854f77d15e82b15ee7360435b09e3b9b7d5a3464cd0aeb8ae",
+      "hash": "1a51fe8c765c785b6ecbac0c3fe589c6d0c8d6d41eca0c64d705090f1cadedeb",
+      "actor_roles": "mle",
+      "context": "{\"vid\": \"vid-3102\", \"email\": \"mle02@company.com\"}"
+    }
+  ]
+}

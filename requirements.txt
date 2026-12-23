@@ -1,0 +1,8 @@
+﻿fastapi>=0.110
+uvicorn[standard]>=0.27
+databricks-sql-connector>=3.0
+python-dotenv>=1.0
+pydantic>=2.6
+PyYAML>=6.0
+pandas>=2.2
+openpyxl>=3.1
